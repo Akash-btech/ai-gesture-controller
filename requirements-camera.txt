@@ -1,0 +1,4 @@
+# Optional — only for real-webcam mode (python virtual_mouse.py --camera)
+opencv-python>=4.8
+mediapipe>=0.10
+pyautogui>=0.9
