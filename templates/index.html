@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Gesture Controller — Control your PC with your hand</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <h1>🖐️ AI Gesture Controller</h1>
+  <p>Control your cursor &amp; presentation with hand gestures —
+     MediaPipe hand tracking + OpenCV + Python.
+     <span class="badge">Demo mode: no camera needed</span></p>
+</header>
+
+<main>
+  <section class="panel stage-panel">
+    <h2>Live hand tracking <span id="live-gesture" class="live">—</span></h2>
+    <div class="stage">
+      <canvas id="hand" width="520" height="420"></canvas>
+      <div id="cursor-dot" title="virtual cursor"></div>
+    </div>
+    <div class="meter"><div id="confidence"></div></div>
+    <p class="hint" id="result-line">Pick a gesture below — the hand, the
+       cursor and the slides react live through the Python API.</p>
+    <div class="buttons">
+      {% for g in gestures %}
+      <button data-gesture="{{ g.name }}">{{ g.emoji }} {{ g.label }}</button>
+      {% endfor %}
+      <button id="auto" class="primary">▶ Auto demo</button>
+      <button id="reset">↺ Reset</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Presentation being controlled</h2>
+    <div class="slides" id="slides">
+      <div class="slide active"><h3>1 · Hello 👋</h3><p>Show 👍 to start</p></div>
+      <div class="slide"><h3>2 · The Problem</h3><p>Remotes get lost. Hands don't.</p></div>
+      <div class="slide"><h3>3 · The Tech</h3><p>MediaPipe 21-point hand landmarks</p></div>
+      <div class="slide"><h3>4 · The Magic</h3><p>✌️ next · 🤟 previous · 🤏 click</p></div>
+      <div class="slide"><h3>5 · Thank You 🙏</h3><p>Questions?</p></div>
+    </div>
+    <p class="state" id="state-line">Slide 1/5 · clicks 0 · screenshots 0</p>
+    <h2>Action log</h2>
+    <ul class="log" id="log"><li class="muted">No actions yet…</li></ul>
+  </section>
+
+  <section class="panel wide">
+    <h2>Gesture map</h2>
+    <div class="cards">
+      {% for g in gestures %}
+      <article class="card" data-card="{{ g.name }}">
+        <div class="emoji">{{ g.emoji }}</div>
+        <h3>{{ g.label }}</h3>
+        <p>{{ g.how }}</p>
+        <code>{{ g.action }}</code>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+</main>
+<footer>Built with Python · Flask · MediaPipe · OpenCV — camera optional,
+  synthetic-hand demo built in.</footer>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
